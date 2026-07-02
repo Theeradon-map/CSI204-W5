@@ -6,42 +6,105 @@
     <title>lab8_2</title>
     <style>
         body {
-            font-family: Arial;
-            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+        }
+
+        h2,
+        h3 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        button:hover {
+            background-color: #218838;
         }
 
         table {
             border-collapse: collapse;
             width: 100%;
-            margin-top: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
         }
 
         th,
         td {
-            border: 1px solid black;
-            padding: 6px;
+            border: 1px solid #dee2e6;
+            padding: 12px;
             text-align: center;
+            font-size: 14px;
         }
 
-        button {
-            margin: 5px;
-            padding: 8px;
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        #output p {
+            background-color: #e9ecef;
+            padding: 12px;
+            border-radius: 4px;
+            border-left: 4px solid #28a745;
+            font-size: 15px;
+            margin: 8px 0;
         }
     </style>
 </head>
 
 <body>
+    <div class="container">
+        <h2>ระบบขายสินค้า</h2>
 
-    <h2>ระบบขายสินค้า</h2>
+        <div class="btn-group">
+            <button onclick="showForLoop()">แสดงด้วย for loop</button>
+            <button onclick="showWhileLoop()">แสดงด้วย while loop</button>
+            <button onclick="showDoWhileLoop()">แสดงด้วย do-while loop</button>
+        </div>
 
-    <button onclick="showForLoop()">แสดงด้วย for loop</button>
-    <button onclick="showWhileLoop()">แสดงด้วย while loop</button>
-    <button onclick="showDoWhileLoop()">แสดงด้วย do-while loop</button>
-
-    <div id="output"></div>
+        <div id="output"></div>
+    </div>
 
     <script>
-        // Array สินค้า (อย่างน้อย 5 รายการ)
         const products = [
             { name: "Keyboard", price: 1200, qty: 2 },
             { name: "Mouse", price: 500, qty: 3 },
@@ -50,17 +113,13 @@
             { name: "Headphones", price: 800, qty: 2 }
         ];
 
-        // ===== function สร้างตาราง =====
         function generateTable(loopType) {
-
             let html = "<table><tr><th>ชื่อสินค้า</th><th>ราคา</th><th>จำนวน</th><th>รวม</th></tr>";
             let total = 0;
-
             if (loopType === "for") {
                 for (let i = 0; i < products.length; i++) {
                     let sum = products[i].price * products[i].qty;
                     total += sum;
-
                     html += `<tr>
                 <td>${products[i].name}</td>
                 <td>${products[i].price}</td>
@@ -69,13 +128,11 @@
             </tr>`;
                 }
             }
-
             else if (loopType === "while") {
                 let i = 0;
                 while (i < products.length) {
                     let sum = products[i].price * products[i].qty;
                     total += sum;
-
                     html += `<tr>
                 <td>${products[i].name}</td>
                 <td>${products[i].price}</td>
@@ -85,13 +142,11 @@
                     i++;
                 }
             }
-
             else if (loopType === "do") {
                 let i = 0;
                 do {
                     let sum = products[i].price * products[i].qty;
                     total += sum;
-
                     html += `<tr>
                 <td>${products[i].name}</td>
                 <td>${products[i].price}</td>
@@ -101,20 +156,15 @@
                     i++;
                 } while (i < products.length);
             }
-
             html += "</table>";
-
             let discount = 0;
             if (total >= 10000) {
                 discount = total * 0.10;
             } else if (total >= 5000) {
                 discount = total * 0.05;
             }
-
             let vat = (total - discount) * 0.07;
-
             let net = total - discount + vat;
-
             html += `
         <h3>สรุป</h3>
         <p>ราคารวม: ${total.toFixed(2)} บาท</p>
@@ -122,23 +172,19 @@
         <p>VAT 7%: ${vat.toFixed(2)} บาท</p>
         <p><b>ยอดสุทธิ: ${net.toFixed(2)} บาท</b></p>
     `;
-
             document.getElementById("output").innerHTML = html;
         }
 
         function showForLoop() {
             generateTable("for");
         }
-
         function showWhileLoop() {
             generateTable("while");
         }
-
         function showDoWhileLoop() {
             generateTable("do");
         }
     </script>
-
 </body>
 
 </html>

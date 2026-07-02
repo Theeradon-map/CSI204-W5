@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lab4_1b</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.dark {
+            background-color: #222;
+            color: #f4f7f6;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 350px;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        body.dark .container {
+            background-color: #333;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 15px;
+            margin: 10px 0;
+        }
+
+        span {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        body.dark span {
+            color: #4da3ff;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-theme {
+            background-color: #28a745;
+        }
+
+        .btn-theme:hover {
+            background-color: #218838;
+        }
+
+        .btn-clear {
+            background-color: #dc3545;
+        }
+
+        .btn-clear:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>ข้อมูลที่บันทึก</h2>
+
+        <p>ชื่อ : <span id="showName"></span></p>
+        <p>Email : <span id="showEmail"></span></p>
+        <p>เบอร์โทร : <span id="showPhone"></span></p>
+        <p>Theme : <span id="showTheme"></span></p>
+
+        <div class="btn-group">
+            <button class="btn-theme" onclick="changeTheme()">เปลี่ยน Theme</button>
+            <button class="btn-clear" onclick="clearData()">ล้างข้อมูล</button>
+        </div>
+    </div>
+
+    <script>
+        function loadData() {
+            let name = localStorage.getItem("name");
+            let email = localStorage.getItem("email");
+            let phone = localStorage.getItem("phone");
+            let theme = localStorage.getItem("theme");
+
+            document.getElementById("showName").innerHTML = name;
+            document.getElementById("showEmail").innerHTML = email;
+            document.getElementById("showPhone").innerHTML = phone;
+            document.getElementById("showTheme").innerHTML = theme;
+
+            if (theme == "dark") {
+                document.body.classList.add("dark");
+            }
+        }
+
+        function changeTheme() {
+            let theme = localStorage.getItem("theme");
+
+            if (theme == "light") {
+                theme = "dark";
+            } else {
+                theme = "light";
+            }
+
+            localStorage.setItem("theme", theme);
+            location.reload();
+        }
+
+        function clearData() {
+            localStorage.clear();
+            alert("ล้างข้อมูลเรียบร้อย");
+            window.location = "lab4_1a.html";
+        }
+
+        loadData();
+    </script>
+</body>
+
+</html>

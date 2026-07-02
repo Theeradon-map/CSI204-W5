@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lab6_2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+            background-color: #f8f9fa;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th,
+        td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>ระบบกรองข้อมูลสินค้า</h2>
+
+        <select id="category" onchange="filterProduct()">
+            <option value="ทั้งหมด">ทั้งหมด</option>
+            <option value="เสื้อผ้า">เสื้อผ้า</option>
+            <option value="อุปกรณ์">อุปกรณ์</option>
+            <option value="อาหาร">อาหาร</option>
+        </select>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ชื่อสินค้า</th>
+                    <th>หมวดหมู่</th>
+                    <th>ราคา</th>
+                    <th>สต็อก</th>
+                </tr>
+            </thead>
+            <tbody id="productTable">
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const products = [
+            {
+                name: "เสื้อยืด",
+                category: "เสื้อผ้า",
+                price: 250,
+                stock: 20
+            },
+            {
+                name: "กางเกง",
+                category: "เสื้อผ้า",
+                price: 450,
+                stock: 10
+            },
+            {
+                name: "เมาส์",
+                category: "อุปกรณ์",
+                price: 600,
+                stock: 15
+            },
+            {
+                name: "คีย์บอร์ด",
+                category: "อุปกรณ์",
+                price: 1200,
+                stock: 8
+            },
+            {
+                name: "ข้าวสาร",
+                category: "อาหาร",
+                price: 180,
+                stock: 50
+            },
+            {
+                name: "นม",
+                category: "อาหาร",
+                price: 35,
+                stock: 40
+            }
+        ];
+
+        function showData(data) {
+            let html = "";
+            data.forEach(function (item) {
+                html += `
+        <tr>
+            <td>${item.name}</td>
+            <td>${item.category}</td>
+            <td>${item.price}</td>
+            <td>${item.stock}</td>
+        </tr>
+        `;
+            });
+            document.getElementById("productTable").innerHTML = html;
+        }
+
+        function filterProduct() {
+            let category = document.getElementById("category").value;
+            let result = [];
+
+            if (category == "ทั้งหมด") {
+                result = products;
+            }
+            else if (category == "เสื้อผ้า") {
+                result = products.filter(product => product.category == "เสื้อผ้า");
+            }
+            else if (category == "อุปกรณ์") {
+                result = products.filter(product => product.category == "อุปกรณ์");
+            }
+            else if (category == "อาหาร") {
+                result = products.filter(product => product.category == "อาหาร");
+            }
+
+            showData(result);
+        }
+
+        showData(products);
+    </script>
+</body>
+
+</html>

@@ -5,30 +5,115 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f7f9fc;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            color: #555;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #result {
+            margin-top: 20px;
+            background-color: #eef2f5;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+
+        #result h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+
+        #result p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Home Loan Calculator</h1>
+    <div class="container">
+        <h1>Home Loan Calculator</h1>
 
-    <form onsubmit="event.preventDefault(); calculateLoan();">
-        <label>เงินเดือน (บาท):</label><br>
-        <input type="number" id="salary" required><br><br>
+        <form onsubmit="event.preventDefault(); calculateLoan();">
+            <label>เงินเดือน (บาท):</label>
+            <input type="number" id="salary" required>
 
-        <label>วงเงินกู้ (บาท):</label><br>
-        <input type="number" id="loanAmount" required><br><br>
+            <label>วงเงินกู้ (บาท):</label>
+            <input type="number" id="loanAmount" required>
 
-        <label>อัตราดอกเบี้ย (% ต่อปี):</label><br>
-        <input type="number" id="interestRate" step="0.01" required><br><br>
+            <label>อัตราดอกเบี้ย (% ต่อปี):</label>
+            <input type="number" id="interestRate" step="0.01" required>
 
-        <label>ระยะเวลา (ปี):</label><br>
-        <input type="number" id="years" required><br><br>
+            <label>ระยะเวลา (ปี):</label>
+            <input type="number" id="years" required>
 
-        <button type="submit">คำนวณ</button>
-    </form>
+            <button type="submit">คำนวณ</button>
+        </form>
 
-    <br>
+        <div id="result"></div>
+    </div>
 
-    <div id="result"></div>
     <script>
         function calculateLoan() {
             let monthlySalary = parseFloat(document.getElementById("salary").value);

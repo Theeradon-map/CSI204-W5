@@ -4,25 +4,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Student Profile</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fc;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #output {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #2c3e50;
+            font-size: 18px;
+            line-height: 2;
+            min-width: 300px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+            display: inline-block;
+        }
+    </style>
 </head>
 
 <body>
     <div id="output"></div>
+
+    <script>
+        let studentName = "Theeradon Supasirasatkul";
+        let studentAge = 20;
+        let isGraduated = false;
+        let scores = [85, 90, 78];
+        let student = { id: "67160778", name: "Theeradon Supasirasatkul", grade: "A" };
+
+        console.log("Name:", studentName, "type:", typeof studentName);
+        console.log("Age:", studentAge, "type:", typeof studentAge);
+
+        let avgScore = (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2);
+
+        document.getElementById("output").innerHTML = ` 
+            <span class="label">Name:</span> ${studentName} <br>
+            <span class="label">Age:</span> ${studentAge} <br>
+            <span class="label">Average Grade:</span> ${avgScore} <br>
+        `;
+    </script>
 </body>
-<script>
-    let studentName = "Theeradon Supasirasatkul"
-    let studentAge = 20
-    let isGraduated = false
-    let scores = [85, 90, 78]
-    let student = { id: "67160778", name: "Theeradon Supasirasatkul", grade: "A" }
-    console.log("Name:", studentName, "type:", typeof studentName)
-    console.log("Age:", studentAge, "type:", typeof studentAge)
-    document.getElementById("output").innerHTML = ` 
-Name: ${studentName} <br>
-Age: ${studentAge} <br>
-Average Grade: ${(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) } <br>
-`
-</script>
 
 </html>

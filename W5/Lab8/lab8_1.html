@@ -6,74 +6,138 @@
     <title>lab8_1</title>
     <style>
         body {
-            font-family: Arial;
-            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+            margin: 0;
         }
 
-        input,
+        .container {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h2,
+        h3 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
         button {
-            margin: 5px;
-            padding: 8px;
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
         }
 
         table {
             border-collapse: collapse;
             width: 100%;
             margin-top: 10px;
+            margin-bottom: 20px;
         }
 
         th,
         td {
-            border: 1px solid black;
-            padding: 6px;
+            border: 1px solid #dee2e6;
+            padding: 10px;
             text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        #summary p {
+            background-color: #e9ecef;
+            padding: 12px;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+            font-size: 15px;
+            margin: 10px 0;
         }
     </style>
 </head>
 
 <body>
+    <div class="container">
+        <h2>ระบบคำนวณสินเชื่อ</h2>
 
-    <h2>ระบบคำนวณสินเชื่อ</h2>
+        <label>จำนวนเงินกู้:</label>
+        <input type="number" id="loanAmount">
 
-    <label>จำนวนเงินกู้:</label><br>
-    <input type="number" id="loanAmount"><br>
+        <label>อัตราดอกเบี้ย (% ต่อปี):</label>
+        <input type="number" id="interestRate">
 
-    <label>อัตราดอกเบี้ย (% ต่อปี):</label><br>
-    <input type="number" id="interestRate"><br>
+        <label>ระยะเวลา (เดือน):</label>
+        <input type="number" id="months">
 
-    <label>ระยะเวลา (เดือน):</label><br>
-    <input type="number" id="months"><br>
+        <button onclick="generateAmortizationTable()">คำนวณ</button>
 
-    <button onclick="generateAmortizationTable()">คำนวณ</button>
+        <h3>ตารางผ่อนชำระ</h3>
+        <div id="amortizationTable"></div>
 
-    <h3>ตารางผ่อนชำระ</h3>
-    <div id="amortizationTable"></div>
-
-    <h3>สรุป</h3>
-    <div id="summary"></div>
+        <h3>สรุป</h3>
+        <div id="summary"></div>
+    </div>
 
     <script>
         function generateAmortizationTable() {
-
             let loanAmount = parseFloat(document.getElementById("loanAmount").value);
             let interestRate = parseFloat(document.getElementById("interestRate").value) / 100 / 12;
             let months = parseInt(document.getElementById("months").value);
-
             let monthlyPayment = (loanAmount * interestRate * Math.pow(1 + interestRate, months)) /
                 (Math.pow(1 + interestRate, months) - 1);
-
             let tableHtml = "<table><tr><th>งวดที่</th><th>ค่างวด</th><th>ดอกเบี้ย</th><th>เงินต้น</th><th>คงเหลือ</th></tr>";
-
             let remaining = loanAmount;
             let totalInterest = 0;
-
             for (let i = 1; i <= months; i++) {
                 let interest = remaining * interestRate;
                 let principal = monthlyPayment - interest;
                 remaining -= principal;
-
                 totalInterest += interest;
-
                 tableHtml += `<tr>
             <td>${i}</td>
             <td>${monthlyPayment.toFixed(2)}</td>
@@ -82,11 +146,8 @@
             <td>${Math.max(0, remaining).toFixed(2)}</td>
         </tr>`;
             }
-
             tableHtml += "</table>";
-
             document.getElementById("amortizationTable").innerHTML = tableHtml;
-
             document.getElementById("summary").innerHTML = `
         <p>ค่างวดต่อเดือน: ${monthlyPayment.toFixed(2)} บาท</p>
         <p>รวมเงินที่ต้องชำระ: ${(monthlyPayment * months).toFixed(2)} บาท</p>
@@ -94,7 +155,6 @@
     `;
         }
     </script>
-
 </body>
 
 </html>

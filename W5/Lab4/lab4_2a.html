@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lab4_2a</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #555;
+            margin-top: 15px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input[readonly] {
+            background-color: #e9ecef;
+            color: #495057;
+            cursor: not-allowed;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background-color: #138496;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>เลือกสินค้า</h2>
+
+        <label>รายการสินค้า</label>
+        <select id="product" onchange="changePrice()">
+            <option value="50">ปากกา - 50 บาท</option>
+            <option value="120">สมุด - 120 บาท</option>
+            <option value="250">เมาส์ - 250 บาท</option>
+            <option value="500">คีย์บอร์ด - 500 บาท</option>
+        </select>
+
+        <label>ราคา</label>
+        <input type="number" id="price" value="50" readonly>
+
+        <label>จำนวน</label>
+        <input type="number" id="qty" value="1">
+
+        <button onclick="saveData()">เพิ่มลงตะกร้า</button>
+    </div>
+
+    <script>
+        function changePrice() {
+            document.getElementById("price").value = document.getElementById("product").value;
+        }
+
+        function saveData() {
+            sessionStorage.setItem("product", document.getElementById("product").options[document.getElementById("product").selectedIndex].text);
+            sessionStorage.setItem("price", document.getElementById("price").value);
+            sessionStorage.setItem("qty", document.getElementById("qty").value);
+
+            alert("เพิ่มลงตะกร้าแล้ว");
+            window.location = "lab4_2b.html";
+        }
+    </script>
+</body>
+
+</html>

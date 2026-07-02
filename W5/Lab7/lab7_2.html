@@ -6,45 +6,114 @@
     <title>lab7_2</title>
     <style>
         body {
-            font-family: Arial;
-            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        input[type="file"] {
+            padding: 8px;
+            background-color: #e9ecef;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
         }
 
         table {
             border-collapse: collapse;
             width: 100%;
-            margin-top: 10px;
+            margin-bottom: 20px;
         }
 
         th,
         td {
-            border: 1px solid black;
-            padding: 8px;
+            border: 1px solid #dee2e6;
+            padding: 10px;
             text-align: center;
         }
 
-        button {
-            margin: 5px;
-            padding: 8px 12px;
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        #output p {
+            background-color: #e9ecef;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-size: 14px;
+            border-left: 4px solid #007bff;
         }
     </style>
 </head>
 
 <body>
+    <div class="container">
+        <h2>Product Management</h2>
 
-    <h2>Product Management </h2>
+        <div class="btn-group">
+            <button onclick="displayData()">แสดงข้อมูล</button>
+            <button onclick="exportJSON()">Export JSON</button>
+            <input type="file" onchange="importJSON(event)">
+        </div>
 
-    <button onclick="displayData()">แสดงข้อมูล</button>
-    <button onclick="exportJSON()">Export JSON</button>
-    <input type="file" onchange="importJSON(event)">
-
-    <div id="output"></div>
+        <div id="output"></div>
+    </div>
 
     <script>
         let products = [
             { id: 1, name: "Watch", price: 3000 },
             { id: 2, name: "Bag", price: 1200 },
-            { id: 3, name: "Shoes", price: 2500 }
         ];
 
         function displayData() {

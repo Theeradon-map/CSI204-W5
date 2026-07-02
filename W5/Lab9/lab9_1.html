@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab#9: Mortgage Calculator</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --bg-color: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        input[readonly] {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-calculate:hover {
+            background-color: #2980b9;
+        }
+
+        .result-section {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .summary-box {
+            background-color: #f1f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .summary-box h4 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .summary-box p {
+            margin: 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .table-container {
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            position: sticky;
+            top: 0;
+            text-align: center;
+        }
+
+        td:first-child {
+            text-align: center;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>ระบบคำนวณสินเชื่อบ้าน (Mortgage Calculator)</h2>
+
+        <form id="loanForm">
+            <div class="form-group">
+                <label for="housePrice">1. ราคาบ้าน (บาท):</label>
+                <input type="number" id="housePrice" min="0" required ">
+            </div>
+
+            <div class=" form-group">
+                <label for="downPayment">2. เงินดาวน์ (บาท):</label>
+                <input type="number" id="downPayment" min="0" required ">
+            </div>
+
+            <div class=" form-group">
+                <label for="loanAmount">3. วงเงินกู้ (คำนวณอัตโนมัติ):</label>
+                <input type="number" id="loanAmount" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="interestRate">4. อัตราดอกเบี้ย (% ต่อปี):</label>
+                <input type="number" id="interestRate" step="0.01" min="0.01" required ">
+            </div>
+
+            <div class=" form-group">
+                <label for="loanTerm">5. ระยะเวลาผ่อน:</label>
+                <select id="loanTerm" required>
+                    <option value="10">10 ปี</option>
+                    <option value="20">20 ปี</option>
+                    <option value="30" selected>30 ปี</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-calculate">คำนวณสินเชื่อ</button>
+        </form>
+
+        <div class="result-section" id="resultSection">
+            <h3>ผลลัพธ์การคำนวณ</h3>
+
+            <div class="summary-grid">
+                <div class="summary-box">
+                    <h4>วงเงินกู้สุทธิ</h4>
+                    <p id="resLoanAmount">฿0.00</p>
+                </div>
+                <div class="summary-box">
+                    <h4>จำนวนงวดทั้งหมด</h4>
+                    <p id="resTotalMonths">0 งวด</p>
+                </div>
+                <div class="summary-box">
+                    <h4>ค่างวดต่อเดือน</h4>
+                    <p id="resMonthlyPayment">฿0.00</p>
+                </div>
+                <div class="summary-box">
+                    <h4>ดอกเบี้ยรวมทั้งสัญญา</h4>
+                    <p id="resTotalInterest">฿0.00</p>
+                </div>
+                <div class="summary-box">
+                    <h4>ยอดชำระรวมทั้งหมด</h4>
+                    <p id="resTotalPayment">฿0.00</p>
+                </div>
+            </div>
+
+            <h3>ตารางผ่อนชำระ (Amortization Table)</h3>
+            <p style="font-size: 14px; color: #666;">* แสดงตารางผ่อนชำระตลอดอายุสัญญา</p>
+            <div class="table-container">
+                <table id="amortizationTable">
+                    <thead>
+                        <tr>
+                            <th>งวดที่</th>
+                            <th>เงินต้น (บาท)</th>
+                            <th>ดอกเบี้ย (บาท)</th>
+                            <th>ยอดชำระ (บาท)</th>
+                            <th>เงินต้นคงเหลือ (บาท)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const housePriceInput = document.getElementById('housePrice');
+        const downPaymentInput = document.getElementById('downPayment');
+        const loanAmountInput = document.getElementById('loanAmount');
+        const loanForm = document.getElementById('loanForm');
+        const resultSection = document.getElementById('resultSection');
+
+        function updateLoanAmount() {
+            const price = parseFloat(housePriceInput.value) || 0;
+            const down = parseFloat(downPaymentInput.value) || 0;
+            const loan = price - down;
+            loanAmountInput.value = loan > 0 ? loan : 0;
+        }
+
+        housePriceInput.addEventListener('input', updateLoanAmount);
+        downPaymentInput.addEventListener('input', updateLoanAmount);
+
+        function formatBaht(number) {
+            return new Intl.NumberFormat('th-TH', {
+                style: 'currency',
+                currency: 'THB',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(number);
+        }
+
+        loanForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const price = parseFloat(housePriceInput.value);
+            const down = parseFloat(downPaymentInput.value);
+            const loanAmount = parseFloat(loanAmountInput.value);
+            const annualRate = parseFloat(document.getElementById('interestRate').value);
+            const years = parseInt(document.getElementById('loanTerm').value);
+
+            if (down >= price) {
+                alert('ข้อผิดพลาด: เงินดาวน์ต้องน้อยกว่าราคาบ้าน');
+                return;
+            }
+            if (loanAmount <= 0) {
+                alert('ข้อผิดพลาด: วงเงินกู้สุทธิต้องมากกว่า 0');
+                return;
+            }
+
+            const totalMonths = years * 12;
+            const monthlyRate = (annualRate / 100) / 12;
+
+            const monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
+                (Math.pow(1 + monthlyRate, totalMonths) - 1);
+
+            let currentBalance = loanAmount;
+            let totalInterestSum = 0;
+            const tbody = document.querySelector('#amortizationTable tbody');
+            tbody.innerHTML = '';
+
+            for (let month = 1; month <= totalMonths; month++) {
+                let interestForMonth = currentBalance * monthlyRate;
+
+                let principalForMonth = monthlyPayment - interestForMonth;
+
+                if (month === totalMonths) {
+                    principalForMonth = currentBalance;
+                    interestForMonth = currentBalance * monthlyRate;
+                }
+
+                currentBalance -= principalForMonth;
+                if (currentBalance < 0) currentBalance = 0;
+
+                totalInterestSum += interestForMonth;
+
+                let paymentForMonth = principalForMonth + interestForMonth;
+
+                if (month <= 12) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                    <td>${month}</td>
+                    <td>${formatBaht(principalForMonth)}</td>
+                    <td>${formatBaht(interestForMonth)}</td>
+                    <td>${formatBaht(paymentForMonth)}</td>
+                    <td>${formatBaht(currentBalance)}</td>
+                `;
+                    tbody.appendChild(tr);
+                }
+            }
+
+            const totalPaymentSum = loanAmount + totalInterestSum;
+
+            document.getElementById('resLoanAmount').textContent = formatBaht(loanAmount);
+            document.getElementById('resTotalMonths').textContent = `${totalMonths} งวด`;
+            document.getElementById('resMonthlyPayment').textContent = formatBaht(monthlyPayment);
+            document.getElementById('resTotalInterest').textContent = formatBaht(totalInterestSum);
+            document.getElementById('resTotalPayment').textContent = formatBaht(totalPaymentSum);
+
+            resultSection.style.display = 'block';
+
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+
+</html>

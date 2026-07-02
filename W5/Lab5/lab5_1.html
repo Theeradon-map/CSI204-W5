@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lab5_1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: normal;
+            line-height: 1.6;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>ระบบคำนวณราคาสินค้า</h2>
+
+        <table>
+            <tr>
+                <th>เลือก</th>
+                <th>สินค้า</th>
+                <th>ราคา</th>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="item" value="50"></td>
+                <td>ปากกา</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="item" value="120"></td>
+                <td>สมุด</td>
+                <td>120</td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="item" value="250"></td>
+                <td>เมาส์</td>
+                <td>250</td>
+            </tr>
+            <tr>
+                <td><input type="checkbox" class="item" value="800"></td>
+                <td>คีย์บอร์ด</td>
+                <td>800</td>
+            </tr>
+        </table>
+
+        <button onclick="calculate()">คำนวณ</button>
+
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        function calculate() {
+            let items = document.getElementsByClassName("item");
+            let total = 0;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].checked) {
+                    total += Number(items[i].value);
+                }
+            }
+            let discount = 0;
+            if (total > 1000) {
+                discount = total * 0.15;
+            }
+            else if (total > 500) {
+                discount = total * 0.10;
+            }
+            let net = total - discount;
+            document.getElementById("result").innerHTML =
+                "ราคารวม : " + total +
+                "<br>ส่วนลด : " + discount +
+                "<br>ราคาสุทธิ : " + net;
+        }
+    </script>
+</body>
+
+</html>

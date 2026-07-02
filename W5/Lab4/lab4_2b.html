@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lab4_2b</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            color: #333;
+        }
+
+        h3 {
+            margin-top: 30px;
+            color: #555;
+            font-size: 18px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        td,
+        th {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background-color: #c82333;
+        }
+
+        .info-box {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .info-box p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>ตะกร้าสินค้า</h2>
+
+        <table>
+            <tr>
+                <th>สินค้า</th>
+                <th>ราคา</th>
+                <th>จำนวน</th>
+                <th>รวม</th>
+            </tr>
+            <tr>
+                <td id="product"></td>
+                <td id="price"></td>
+                <td id="qty"></td>
+                <td id="total"></td>
+            </tr>
+        </table>
+
+        <button onclick="clearCart()">ล้างตะกร้า</button>
+
+        <h3>เปรียบเทียบ localStorage และ sessionStorage</h3>
+        <div class="info-box">
+            <p><strong>localStorage: </strong>ข้อมูลอยู่ถาวรจนกว่าจะลบเอง เหมาะกับข้อมูลผู้ใช้, Theme</p>
+            <p><strong>sessionStorage: </strong>ข้อมูลจะหายเมื่อปิด Browser เหมาะกับข้อมูลชั่วคราว เช่น ตะกร้าสินค้า</p>
+        </div>
+    </div>
+
+    <script>
+        let product = sessionStorage.getItem("product");
+        let price = sessionStorage.getItem("price");
+        let qty = sessionStorage.getItem("qty");
+        let total = price * qty;
+
+        document.getElementById("product").innerHTML = product;
+        document.getElementById("price").innerHTML = price;
+        document.getElementById("qty").innerHTML = qty;
+        document.getElementById("total").innerHTML = total + " บาท";
+
+        function clearCart() {
+            sessionStorage.clear();
+            alert("ล้างตะกร้าแล้ว");
+            window.location = "lab4_2a.html";
+        }
+    </script>
+</body>
+
+</html>
