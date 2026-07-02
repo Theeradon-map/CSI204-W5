@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Registration Form</h1>
+    <form onsubmit="return validateForm()">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="phone">Phone Number:</label>
+        <input type="text" id="phone" name="phone" required><br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <input type="submit" value="Register">
+    </form>
+    <button onclick="displayUsers()">Show Users</button>
+    <div id="userList"></div>
+    <button onclick="clearStorage()">Clear Data</button>
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let password = document.getElementById("password").value;
+
+            let errors = [];
+
+            if (name === "")
+                errors.push("Please enter your name");
+
+            if (email === "" || !email.includes("@"))
+                errors.push("Please enter a valid email address");
+
+            if (phone === "" || phone.length < 9 || isNaN(phone))
+                errors.push("Please enter a valid 10-digit phone number");
+
+            if (password.length < 6)
+                errors.push("Password must be at least 6 characters long");
+
+            if (errors.length > 0) {
+                alert(errors.join("\n"));
+                return false;
+            }
+
+            alert("Registration successful!");
+            saveToLocalStorage({ name, email, phone, password });
+            return true;
+        }
+
+        function saveToLocalStorage(userData) {
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+            users.push(userData);
+            localStorage.setItem("users", JSON.stringify(users));
+            displayUsers();
+        }
+
+        function displayUsers() {
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+            let html = "<h3>Registered Users</h3><ul>";
+
+            users.forEach((user, index) => {
+                html += `<li>${index + 1}. ${user.name} - ${user.email}</li>`;
+            });
+
+            html += "</ul>";
+            document.getElementById("userList").innerHTML = html;
+        }
+
+        function clearStorage() {
+            localStorage.removeItem("users");
+            displayUsers();
+            alert("Data cleared successfully");
+        }
+    </script>
+</body>
+
+</html>

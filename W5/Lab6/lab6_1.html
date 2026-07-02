@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Unit Converter</h1>
+
+    <form onsubmit="event.preventDefault(); convert();">
+        <label>เลือกประเภทการแปลง:</label><br>
+        <select id="convertType" required>
+            <option value="">-- เลือก --</option>
+            <option value="kgToLb">กิโลกรัม → ปอนด์</option>
+            <option value="cToF">เซลเซียส → ฟาเรนไฮต์</option>
+            <option value="kmToMile">กิโลเมตร → ไมล์</option>
+        </select>
+        <br><br>
+
+        <label>ค่า:</label><br>
+        <input type="number" id="inputValue" required>
+        <br><br>
+
+        <button type="submit">แปลง</button>
+    </form>
+
+    <br>
+    <div id="result"></div>
+    <script>
+        function convert() {
+            let type = document.getElementById("convertType").value;
+            let value = parseFloat(document.getElementById("inputValue").value);
+            let result = 0;
+
+            switch (type) {
+                case "kgToLb":
+                    result = value * 2.20462;
+                    document.getElementById("result").innerHTML =
+                        `${value} กิโลกรัม = ${result.toFixed(2)} ปอนด์`;
+                    break;
+
+                case "cToF":
+                    result = (value * 9 / 5) + 32;
+                    document.getElementById("result").innerHTML =
+                        `${value} องศาเซลเซียส = ${result.toFixed(2)} องศาฟาเรนไฮต์`;
+                    break;
+
+                case "kmToMile":
+                    result = value * 0.621371;
+                    document.getElementById("result").innerHTML =
+                        `${value} กิโลเมตร = ${result.toFixed(2)} ไมล์`;
+                    break;
+
+                default:
+                    document.getElementById("result").innerHTML =
+                        "กรุณาเลือกประเภทการแปลง";
+            }
+        }
+    </script>
+</body>
+
+</html>

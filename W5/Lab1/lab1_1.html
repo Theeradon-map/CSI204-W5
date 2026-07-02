@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="output"></div>
+</body>
+<script>
+    let studentName = "Theeradon Supasirasatkul"
+    let studentAge = 20
+    let isGraduated = false
+    let scores = [85, 90, 78]
+    let student = { id: "67160778", name: "Theeradon Supasirasatkul", grade: "A" }
+    console.log("Name:", studentName, "type:", typeof studentName)
+    console.log("Age:", studentAge, "type:", typeof studentAge)
+    document.getElementById("output").innerHTML = ` 
+Name: ${studentName} <br>
+Age: ${studentAge} <br>
+Average Grade: ${(scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) } <br>
+`
+</script>
+
+</html>

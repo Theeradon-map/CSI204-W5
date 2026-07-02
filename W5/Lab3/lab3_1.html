@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Home Loan Calculator</h1>
+
+    <form onsubmit="event.preventDefault(); calculateLoan();">
+        <label>เงินเดือน (บาท):</label><br>
+        <input type="number" id="salary" required><br><br>
+
+        <label>วงเงินกู้ (บาท):</label><br>
+        <input type="number" id="loanAmount" required><br><br>
+
+        <label>อัตราดอกเบี้ย (% ต่อปี):</label><br>
+        <input type="number" id="interestRate" step="0.01" required><br><br>
+
+        <label>ระยะเวลา (ปี):</label><br>
+        <input type="number" id="years" required><br><br>
+
+        <button type="submit">คำนวณ</button>
+    </form>
+
+    <br>
+
+    <div id="result"></div>
+    <script>
+        function calculateLoan() {
+            let monthlySalary = parseFloat(document.getElementById("salary").value);
+            let loanAmount = parseFloat(document.getElementById("loanAmount").value);
+            let interestRate = parseFloat(document.getElementById("interestRate").value) / 100 / 12;
+            let years = parseInt(document.getElementById("years").value);
+            let months = years * 12;
+
+            let maxLoan = monthlySalary * 200;
+            if (loanAmount > maxLoan) {
+                alert(`วงเงินกู้สูงสุดคือ ${maxLoan.toFixed(2)} บาท (200 เท่าของเงินเดือน)`);
+                return;
+            }
+
+            let monthlyPayment = (loanAmount * interestRate * Math.pow(1 + interestRate, months)) /
+                (Math.pow(1 + interestRate, months) - 1);
+
+            if (isNaN(monthlyPayment) || !isFinite(monthlyPayment)) {
+                monthlyPayment = loanAmount / months;
+            }
+
+            document.getElementById("result").innerHTML = `
+        <h4>สรุปสินเชื่อบ้าน</h4>
+        <p>วงเงินกู้: ${loanAmount.toFixed(2)} บาท</p>
+        <p>อัตราดอกเบี้ย: ${(interestRate * 1200).toFixed(2)}% ต่อปี</p>
+        <p>ระยะเวลา: ${years} ปี (${months} เดือน)</p>
+        <p><strong>ค่างวดต่อเดือน: ${monthlyPayment.toFixed(2)} บาท</strong></p>
+        <p>รวมที่ต้องจ่าย: ${(monthlyPayment * months).toFixed(2)} บาท</p>
+        <p>ดอกเบี้ยรวม: ${(monthlyPayment * months - loanAmount).toFixed(2)} บาท</p>
+    `;
+        }   
+    </script>
+</body>
+
+</html>

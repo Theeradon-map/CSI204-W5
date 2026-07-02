@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>lab8_2</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 6px;
+            text-align: center;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>ระบบขายสินค้า</h2>
+
+    <button onclick="showForLoop()">แสดงด้วย for loop</button>
+    <button onclick="showWhileLoop()">แสดงด้วย while loop</button>
+    <button onclick="showDoWhileLoop()">แสดงด้วย do-while loop</button>
+
+    <div id="output"></div>
+
+    <script>
+        // Array สินค้า (อย่างน้อย 5 รายการ)
+        const products = [
+            { name: "Keyboard", price: 1200, qty: 2 },
+            { name: "Mouse", price: 500, qty: 3 },
+            { name: "Monitor", price: 4500, qty: 1 },
+            { name: "Speaker", price: 1500, qty: 1 },
+            { name: "Headphones", price: 800, qty: 2 }
+        ];
+
+        // ===== function สร้างตาราง =====
+        function generateTable(loopType) {
+
+            let html = "<table><tr><th>ชื่อสินค้า</th><th>ราคา</th><th>จำนวน</th><th>รวม</th></tr>";
+            let total = 0;
+
+            if (loopType === "for") {
+                for (let i = 0; i < products.length; i++) {
+                    let sum = products[i].price * products[i].qty;
+                    total += sum;
+
+                    html += `<tr>
+                <td>${products[i].name}</td>
+                <td>${products[i].price}</td>
+                <td>${products[i].qty}</td>
+                <td>${sum}</td>
+            </tr>`;
+                }
+            }
+
+            else if (loopType === "while") {
+                let i = 0;
+                while (i < products.length) {
+                    let sum = products[i].price * products[i].qty;
+                    total += sum;
+
+                    html += `<tr>
+                <td>${products[i].name}</td>
+                <td>${products[i].price}</td>
+                <td>${products[i].qty}</td>
+                <td>${sum}</td>
+            </tr>`;
+                    i++;
+                }
+            }
+
+            else if (loopType === "do") {
+                let i = 0;
+                do {
+                    let sum = products[i].price * products[i].qty;
+                    total += sum;
+
+                    html += `<tr>
+                <td>${products[i].name}</td>
+                <td>${products[i].price}</td>
+                <td>${products[i].qty}</td>
+                <td>${sum}</td>
+            </tr>`;
+                    i++;
+                } while (i < products.length);
+            }
+
+            html += "</table>";
+
+            let discount = 0;
+            if (total >= 10000) {
+                discount = total * 0.10;
+            } else if (total >= 5000) {
+                discount = total * 0.05;
+            }
+
+            let vat = (total - discount) * 0.07;
+
+            let net = total - discount + vat;
+
+            html += `
+        <h3>สรุป</h3>
+        <p>ราคารวม: ${total.toFixed(2)} บาท</p>
+        <p>ส่วนลด: ${discount.toFixed(2)} บาท</p>
+        <p>VAT 7%: ${vat.toFixed(2)} บาท</p>
+        <p><b>ยอดสุทธิ: ${net.toFixed(2)} บาท</b></p>
+    `;
+
+            document.getElementById("output").innerHTML = html;
+        }
+
+        function showForLoop() {
+            generateTable("for");
+        }
+
+        function showWhileLoop() {
+            generateTable("while");
+        }
+
+        function showDoWhileLoop() {
+            generateTable("do");
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>lab7_2</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Product Management </h2>
+
+    <button onclick="displayData()">แสดงข้อมูล</button>
+    <button onclick="exportJSON()">Export JSON</button>
+    <input type="file" onchange="importJSON(event)">
+
+    <div id="output"></div>
+
+    <script>
+        let products = [
+            { id: 1, name: "Watch", price: 3000 },
+            { id: 2, name: "Bag", price: 1200 },
+            { id: 3, name: "Shoes", price: 2500 }
+        ];
+
+        function displayData() {
+
+            let html = "<table><tr><th>ID</th><th>Name</th><th>Price</th></tr>";
+            products.forEach(p => {
+                html += `<tr>
+                    <td>${p.id}</td>
+                    <td>${p.name}</td>
+                    <td>${p.price}</td>
+                 </tr>`;
+            });
+            html += "</table>";
+
+            let names = products.map(p => p.name);
+
+            let expensive = products.filter(p => p.price > 2000);
+
+            let total = products.reduce((sum, p) => sum + p.price, 0);
+
+            html += `<p><b>ชื่อสินค้า:</b> ${names.join(", ")}</p>`;
+            html += `<p><b>สินค้าราคา > 2000:</b> ${expensive.map(p => p.name).join(", ")}</p>`;
+            html += `<p><b>ราคารวม:</b> ${total} บาท</p>`;
+
+            document.getElementById("output").innerHTML = html;
+        }
+
+
+        function exportJSON() {
+            let jsonData = JSON.stringify(products);
+
+            let blob = new Blob([jsonData], { type: "application/json" });
+            let url = URL.createObjectURL(blob);
+
+            let a = document.createElement("a");
+            a.href = url;
+            a.download = "products.json";
+            a.click();
+        }
+
+        function importJSON(event) {
+            let file = event.target.files[0];
+            let reader = new FileReader();
+
+            reader.onload = function (e) {
+                products = JSON.parse(e.target.result);
+                displayData();
+            };
+
+            reader.readAsText(file);
+        }
+    </script>
+
+</body>
+
+</html>

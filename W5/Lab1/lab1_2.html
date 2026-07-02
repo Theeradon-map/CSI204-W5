@@ -1,0 +1,38 @@
+// Pseudocode: การคำนวณพื้นที่วงกลม
+ฺBEGIN
+    INPUT radius
+    SET PI = 3.14159
+    SET area = PI * radius * radius
+    OUTPUT "Area of the circle is: " + area
+END
+
+// Pseudocode: คำนวณเกรด
+BEGIN 
+    INPUT score
+    IF score >= 0 AND score <= 100 THEN
+        IF score >= 80 THEN
+            OUTPUT "Grade: A"
+        ELSE IF score >=70 THEN
+            OUTPUT "Grade: B"
+        ELSE IF score >=60 THEN
+            OUTPUT "Grade: C"
+        ELSE IF score >=50 THEN
+            OUTPUT "Grade: D"
+        ELSE IF score < 50 THEN
+            OUTPUT "Grade: F"
+    ELSE 
+        OUTPUT "Invalid score. Please enter a score between 0 and 100."
+END
+
+// Pseudocode: หาค่าสูงสุดใน3จำนวน
+BEGIN
+    INPUT num1, num2, num3
+    IF num1 >= num2 AND num1 >= num3 THEN
+            OUTPUT "The largest number is: " + num1
+        ELSE IF num2 >= num1 AND num2 >= num3 THEN
+            OUTPUT "The largest number is: " + num2
+        ELSE
+            OUTPUT "The largest number is: " + num3
+    ELSE
+        OUTPUT "Invalid input. Please enter three numbers."
+END

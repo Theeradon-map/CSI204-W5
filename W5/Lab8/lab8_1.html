@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>lab8_1</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input,
+        button {
+            margin: 5px;
+            padding: 8px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 6px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>ระบบคำนวณสินเชื่อ</h2>
+
+    <label>จำนวนเงินกู้:</label><br>
+    <input type="number" id="loanAmount"><br>
+
+    <label>อัตราดอกเบี้ย (% ต่อปี):</label><br>
+    <input type="number" id="interestRate"><br>
+
+    <label>ระยะเวลา (เดือน):</label><br>
+    <input type="number" id="months"><br>
+
+    <button onclick="generateAmortizationTable()">คำนวณ</button>
+
+    <h3>ตารางผ่อนชำระ</h3>
+    <div id="amortizationTable"></div>
+
+    <h3>สรุป</h3>
+    <div id="summary"></div>
+
+    <script>
+        function generateAmortizationTable() {
+
+            let loanAmount = parseFloat(document.getElementById("loanAmount").value);
+            let interestRate = parseFloat(document.getElementById("interestRate").value) / 100 / 12;
+            let months = parseInt(document.getElementById("months").value);
+
+            let monthlyPayment = (loanAmount * interestRate * Math.pow(1 + interestRate, months)) /
+                (Math.pow(1 + interestRate, months) - 1);
+
+            let tableHtml = "<table><tr><th>งวดที่</th><th>ค่างวด</th><th>ดอกเบี้ย</th><th>เงินต้น</th><th>คงเหลือ</th></tr>";
+
+            let remaining = loanAmount;
+            let totalInterest = 0;
+
+            for (let i = 1; i <= months; i++) {
+                let interest = remaining * interestRate;
+                let principal = monthlyPayment - interest;
+                remaining -= principal;
+
+                totalInterest += interest;
+
+                tableHtml += `<tr>
+            <td>${i}</td>
+            <td>${monthlyPayment.toFixed(2)}</td>
+            <td>${interest.toFixed(2)}</td>
+            <td>${principal.toFixed(2)}</td>
+            <td>${Math.max(0, remaining).toFixed(2)}</td>
+        </tr>`;
+            }
+
+            tableHtml += "</table>";
+
+            document.getElementById("amortizationTable").innerHTML = tableHtml;
+
+            document.getElementById("summary").innerHTML = `
+        <p>ค่างวดต่อเดือน: ${monthlyPayment.toFixed(2)} บาท</p>
+        <p>รวมเงินที่ต้องชำระ: ${(monthlyPayment * months).toFixed(2)} บาท</p>
+        <p>ดอกเบี้ยรวม: ${totalInterest.toFixed(2)} บาท</p>
+    `;
+        }
+    </script>
+
+</body>
+
+</html>
